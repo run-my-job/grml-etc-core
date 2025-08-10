@@ -1,14 +1,12 @@
 name: test-build
-on:
-  pull_request:
-  push:
+on: push
 
 concurrency:
   group: "${{ github.ref }}"
   cancel-in-progress: true
 jobs:
   build-debian:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: "Update changelog"
@@ -33,7 +31,7 @@ jobs:
             debian/artifacts/*
 
   zsh-refcard:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install texlive
